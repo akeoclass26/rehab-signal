@@ -1,0 +1,13 @@
+# 비밀 키·환경 변수
+.env
+.env.*
+*.pem
+*.key
+supabase/.temp/
+supabase/.branches/
+# 운영체제·편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/

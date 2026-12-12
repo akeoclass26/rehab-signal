@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재활 신호등</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#e9f0f3,#0f1419);--bg:light-dark(#ffffff,#161c23);--ink:light-dark(#1b2232,#eef2f7);--mut:light-dark(#9aa3b4,#8c97a8);
+--card:light-dark(#ffffff,#1f2731);--line:light-dark(#eef1f5,#2b3542);--soft:light-dark(#f5f7fa,#232c37);
+--g:#6cc65a;--y:#ffb21e;--r:#f4566c;--b:#3d7ff5;--o:#f2672a;
+--gs:light-dark(#e8f6e4,#1d3320);--ys:light-dark(#fff3d9,#3a2f15);--rs:light-dark(#ffe4e8,#3d1d24);--bs:light-dark(#e6efff,#1b2a45);
+--sky:light-dark(#dcecf6,#1d3443);--lav:light-dark(#efe5fc,#2d2540);--mint:light-dark(#e3f4e8,#1c3326);--peach:light-dark(#fde7dc,#3d2a22);--pinkS:light-dark(#fde4f3,#3b2236);
+--nav:light-dark(#a9d3ea,#2f5870);--navOn:light-dark(#5ea6d3,#4a8fbd);--shadow:0 10px 30px light-dark(rgba(40,70,100,.10),rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:16px/1.55 Poppins,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.shell{max-width:640px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.shell{margin-block:24px;border-radius:36px;box-shadow:var(--shadow);min-height:calc(100vh - 48px)}}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(32px,8vw,42px);font-weight:800}
+h2{font-size:clamp(24px,5.5vw,30px)}h3{font-size:19px}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:14px}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.wrap{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+/* header */
+header{padding-top:max(14px,env(safe-area-inset-top,0px))}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:6px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;flex:none;white-space:nowrap}
+.mark{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;transform:rotate(-12deg)}
+.mark i{display:grid;gap:2px}.mark b{width:7px;height:7px;border-radius:50%;display:block}
+.top select{flex:1;width:0;min-height:40px;border:0;background:var(--soft);border-radius:999px;padding:0 12px;font-size:15px;font-weight:600;color:var(--mut)}
+#acct{width:46px;height:46px;flex:none;border-radius:50%;background:var(--lav);display:grid;place-items:center;font-weight:800;color:#7a4fd0;font-size:18px;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--lav)}
+@media(max-width:380px){.logo span{display:none}}
+.demo{margin:8px 0 0;background:var(--soft);border-radius:16px;padding:6px 12px;font-size:14px;color:var(--mut)}
+.demo button{color:var(--b);font-weight:700;min-height:36px;padding:0 4px}
+main{padding-block:18px}
+section{margin-bottom:26px}
+.lbl{font-size:14px;font-weight:700;letter-spacing:.04em;color:var(--ink)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sb{justify-content:space-between}
+.muted{color:var(--mut)}.small{font-size:14px}.note{font-size:13px;color:var(--mut);margin-top:10px}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+/* schedule pills */
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:12px}
+.dp{display:grid;justify-items:center;gap:6px;padding:12px 0 10px;border-radius:18px;font-size:13px;font-weight:600;color:var(--mut);border:2px solid var(--line);min-height:auto}
+.dp i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.95)}
+.dp i svg{width:12px;height:12px}
+.dp.none i{width:6px;height:6px;background:var(--line)}
+.dp.green{background:var(--g);border-color:var(--g);color:#fff}.dp.green i{color:var(--g)}
+.dp.yellow{background:var(--y);border-color:var(--y);color:#fff}.dp.yellow i{color:var(--y)}
+.dp.red{background:var(--r);border-color:var(--r);color:#fff}.dp.red i{color:var(--r)}
+.dp.today{border-color:var(--b);color:var(--b)}.dp.today.none i{width:7px;height:7px;background:var(--b)}
+/* chart */
+.stat{display:flex;align-items:center;gap:12px}
+.bub{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;flex:none}
+.bub svg{width:24px;height:24px}
+.big-n{font-size:30px;font-weight:700;line-height:1}
+.unit{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--mut)}
+.chart{width:100%;height:170px;display:block}
+.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline}
+.chart text{font-size:12px;fill:var(--mut);font-family:Poppins,sans-serif}
+/* photo cards */
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,260px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 14px;margin:0 -20px}
+.hscroll>*{scroll-snap-align:start}
+.pc{position:relative;border-radius:28px;aspect-ratio:4/5;overflow:hidden;display:block;text-align:left;padding:0}
+.pc svg.art{position:absolute;inset:auto 0 0 0;width:100%;height:78%}
+.pc .bd1{position:absolute;top:14px;left:14px;background:#fff;color:#1b2232;border-radius:14px;padding:6px 10px;font-weight:700;font-size:15px;line-height:1.15;text-align:center}
+.pc .bd1 small{display:block;font-size:12px;font-weight:500;color:#9aa3b4}
+.pc .bd2{position:absolute;top:16px;right:14px;background:var(--g);color:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.pc .nm{position:absolute;left:16px;bottom:16px;right:70px;color:#1b2232;font-weight:700;font-size:16px;line-height:1.2}
+.pc .go{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:var(--o);display:grid;place-items:center;box-shadow:0 6px 16px rgba(242,103,42,.4)}
+.pc .go svg{width:20px;height:20px;fill:#fff}
+.bg-cardio{background:linear-gradient(160deg,#cfe6f4,#a9d3ea)}.bg-strength{background:linear-gradient(160deg,#fde2ee,#f7bcd6)}
+.bg-yoga{background:linear-gradient(160deg,#e2f4e3,#b9e4c0)}.bg-pilates{background:linear-gradient(160deg,#ece2fb,#cdb8f3)}
+/* pink card */
+.pink{background:linear-gradient(160deg,#fbc0ea,#f49bd8);border-radius:30px;padding:20px;color:#3a1230;position:relative;overflow:hidden}
+.pink .bars{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:14px}
+.pink .bars i{flex:1;border-radius:4px;background:rgba(255,255,255,.35)}
+.pink .bars i.on{background:#fff}.pink .bars i.red{background:#c2185b}
+.pink .bub{background:rgba(255,255,255,.55)}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 16px;min-height:44px;font-size:15px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--b);color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px}
+.pill svg{width:16px;height:16px}
+.p-lav{background:var(--lav);color:#6b3fc6}.p-sky{background:#4a9fd6;color:#fff}.p-mint{background:var(--mint);color:#2f7d3a}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.dot.green{background:var(--g)}.dot.yellow{background:var(--y)}.dot.red{background:var(--r)}
+.tag{display:inline-block;font-size:13px;font-weight:600;background:var(--soft);border-radius:8px;padding:2px 8px;margin:2px 4px 0 0}
+/* buttons */
+.cta{background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;padding:12px 24px;border-radius:20px;min-height:54px}
+.cta.alt{background:var(--soft);color:var(--ink)}
+.cta.blue{background:var(--b);color:#fff}
+.cta:disabled{opacity:.35}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+/* flow */
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps span{flex:1;height:6px;border-radius:9px;background:var(--line)}.steps span.on{background:var(--b)}
+.body{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+svg.fig{width:100%;max-width:250px;display:block;margin:0 auto}
+.fig .bd{fill:light-dark(#dcecf6,#2a3d4c);stroke:light-dark(#a9cde3,#3f5d72);stroke-width:2}
+.fig .hs{cursor:pointer}.fig .hs circle{fill:var(--card);stroke:var(--mut);stroke-width:2.5;stroke-dasharray:4 3}
+.fig .hs.sel circle{stroke-dasharray:none;stroke:#fff;stroke-width:3}
+.fig .hs text{font-size:12px;fill:var(--ink);font-weight:700;pointer-events:none;font-family:"Noto Sans KR",sans-serif}
+.fig .hs:focus{outline:none}.fig .hs:focus-visible circle{stroke:var(--b);stroke-width:4}
+.pain{display:grid;gap:10px}
+.pr{background:var(--soft);border-radius:20px;padding:12px 16px}
+.pr .hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pr .v{font-size:28px;font-weight:700;min-width:2ch;text-align:right}
+input[type=range]{width:100%;height:44px;accent-color:var(--b)}
+.alert{border-radius:20px;padding:14px 16px;margin-block:12px;font-weight:500}
+.alert.red{background:var(--rs);color:light-dark(#a3122a,#ffb3bf)}.alert.yellow{background:var(--ys);color:light-dark(#8a5a00,#ffd98a)}.alert.green{background:var(--gs)}
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.type{border-radius:26px;padding:14px;text-align:left;display:grid;gap:2px;min-height:150px;position:relative;overflow:hidden;border:3px solid transparent;align-content:start}
+.type b{font-size:20px;position:relative}.type span{position:relative;font-size:13px;color:#4c5568}
+.type svg{position:absolute;right:-10px;bottom:-6px;width:80%;opacity:.95}
+.type[aria-pressed=true]{border-color:var(--b);box-shadow:0 0 0 3px var(--bs)}
+.list{display:grid;gap:14px}
+.ex{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.thumb{width:84px;height:84px;border-radius:24px;overflow:hidden;position:relative;flex:none}
+.thumb svg{position:absolute;inset:auto 0 0 0;width:100%;height:85%}
+.ex b{font-size:17px;display:block}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:4px}
+.meta span{display:inline-flex;align-items:center;gap:4px}.meta svg{width:14px;height:14px}
+.st-ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+.st-ic svg{width:16px;height:16px}
+.amt{font-weight:700;white-space:nowrap}
+.hero-ex{position:relative;border-radius:32px;overflow:hidden;min-height:260px}
+.hero-ex svg.art{position:absolute;inset:auto 0 0 0;width:100%;height:80%}
+.hero-ex .cap{position:absolute;left:20px;top:20px;right:20px;color:#1b2232}
+.hero-ex .cap b{font-size:22px;display:block}.hero-ex .cap span{color:#4c5568;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.tile{display:flex;gap:12px;align-items:center}
+.tile .bub{width:46px;height:46px;border-radius:16px}.tile b{font-size:20px;display:block;line-height:1.1}.tile small{color:var(--mut);font-size:13px}
+ol.st{padding-left:22px;margin:10px 0}ol.st li{margin-bottom:6px}
+.cau{background:var(--rs);border-radius:18px;padding:12px 16px;margin-top:10px}.cau b{color:var(--r)}
+.timer{display:grid;place-items:center;gap:12px;text-align:center}
+.ring{position:relative;width:min(220px,64vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-content:center}
+.ring .t b{font-weight:700;font-size:clamp(40px,10vw,52px);line-height:1}
+.ring circle{fill:none;stroke-width:14}.ring .bgc{stroke:var(--line)}.ring .fg{stroke:var(--b);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.setdots{display:flex;gap:8px;justify-content:center}.setdots i{width:16px;height:16px;border-radius:50%;background:var(--line)}.setdots i.on{background:var(--g)}
+.tb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.tb button{background:var(--soft);padding:0 16px;font-weight:700;border-radius:999px}
+.stopbtn{background:var(--rs);color:var(--r);font-weight:700;width:100%;margin-top:16px;min-height:54px;border-radius:20px}
+.big{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;border-radius:30px;padding:22px}
+.big.green{background:var(--gs)}.big.yellow{background:var(--ys)}.big.red{background:var(--rs)}
+.tl{background:#1b2232;border-radius:26px;padding:10px;display:grid;gap:8px;width:76px}
+.lamp{aspect-ratio:1;border-radius:50%;background:#3a4252}
+.lamp.on.r{background:var(--r);box-shadow:0 0 22px var(--r)}.lamp.on.y{background:var(--y);box-shadow:0 0 22px var(--y)}.lamp.on.g{background:var(--g);box-shadow:0 0 22px var(--g)}
+.chg{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chg:last-of-type{border-bottom:0}
+.up{color:var(--g);font-weight:700}.down{color:var(--r);font-weight:700}
+.hist{display:grid;gap:12px}
+.hi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:24px;padding:12px 14px;box-shadow:var(--shadow)}
+.hi .dt{width:58px;height:66px;border-radius:18px;display:grid;place-content:center;text-align:center;color:#fff;font-weight:700;font-size:17px;line-height:1.1}
+.hi .dt small{display:block;font-size:12px;font-weight:600;opacity:.9}
+.hi .dt.green{background:var(--g)}.hi .dt.yellow{background:var(--y)}.hi .dt.red{background:var(--r)}
+.del{color:var(--r);font-size:14px;padding:0 8px;font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bdg{background:var(--card);border-radius:24px;padding:14px 8px;text-align:center;display:grid;gap:4px;justify-items:center;box-shadow:var(--shadow)}
+.bdg svg{width:60px;height:60px}.bdg.lock{opacity:.45;filter:grayscale(1)}.bdg b{font-size:15px}
+.bar{height:12px;border-radius:9px;background:rgba(255,255,255,.4);overflow:hidden}.bar i{display:block;height:100%;background:#fff;border-radius:9px}
+.rem{display:grid;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.rem:last-of-type{border-bottom:0}
+input[type=time]{min-height:44px;border:0;border-radius:14px;padding:0 12px;background:var(--soft);font-size:16px}
+.switch{width:58px;height:34px;min-height:34px;border-radius:20px;background:var(--line);position:relative;flex:none}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch[aria-checked=true]{background:var(--g)}.switch[aria-checked=true]::after{left:28px}
+.daybtn{width:44px;padding:0;border-radius:14px;background:var(--soft);font-weight:600}
+.daybtn[aria-pressed=true]{background:var(--b);color:#fff}
+.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:44px;background:var(--soft);font-size:22px;font-weight:700;border-radius:50%}
+.stepper b{font-size:30px;font-weight:700;min-width:1.5em;text-align:center}
+.field{display:grid;gap:4px;margin-bottom:12px}.field input{min-height:52px;border:0;border-radius:16px;padding:0 14px;background:var(--soft);font-size:16px}
+.legend3{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:600}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}
+/* floating nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+nav.tabs .bar2{pointer-events:auto;width:min(100%,520px);background:var(--nav);border-radius:40px;padding:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;box-shadow:0 12px 30px rgba(60,120,160,.3)}
+nav.tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;border-radius:30px;color:#fff;font-size:14px;font-weight:700}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav.tabs button span{display:none}
+nav.tabs button[aria-current=page]{background:var(--navOn)}
+nav.tabs button[aria-current=page] span{display:inline}
+@media(max-width:400px){nav.tabs button[aria-current=page] span{display:none}}
+.modal{position:fixed;inset:0;background:rgba(20,30,45,.5);display:grid;place-items:center;padding:20px;z-index:10}
+.modal .card{max-width:360px;text-align:center;display:grid;gap:12px;justify-items:center}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b2232;color:#fff;padding:10px 18px;border-radius:16px;z-index:9;font-size:15px;max-width:90vw}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="wrap"><div class="top">
+  <div class="logo"><span class="mark" aria-hidden="true"><i><b style="background:var(--r)"></b><b style="background:var(--y)"></b><b style="background:var(--g)"></b></i></span><span>재활 신호등</span></div>
+  <select id="who" aria-label="사용자 선택"></select>
+  <button id="acct" data-act="tab:auth" aria-label="로그인"></button>
+</div><div id="demoBar"></div></header>
+<main class="wrap" id="app"><p class="muted">불러오는 중…</p></main>
+</div>
+<nav class="tabs" aria-label="메뉴"><div class="bar2">
+  <button data-act="tab:home" id="t-home" aria-label="대시보드"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>대시보드</span></button>
+  <button data-act="tab:log" id="t-log" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6"/></svg><span>기록</span></button>
+  <button data-act="tab:reward" id="t-reward" aria-label="보상"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>보상</span></button>
+  <button data-act="tab:set" id="t-set" aria-label="설정"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>설정</span></button>
+</div></nav>
+<div id="layer"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+/* ===== Supabase 연결 설정 =====
+   publishable 키는 브라우저에 공개돼도 되는 키예요. 실제 보호는 데이터베이스의 접근 규칙(RLS)이 맡아요.
+   secret 키(sb_secret_…)나 service_role 키는 절대 이 파일에 넣지 마세요. */
+const SUPABASE_URL='https://zybrsodauiloxsovmgot.supabase.co';
+const SUPABASE_KEY='sb_publishable_VTjOA7NESZ_XcgCAAsPOEA_EGYkFXc3';
+</script>
+<script>
+{
+const PART={neck:'목',shoulder:'어깨',elbow:'팔꿈치',wrist:'손목',back:'등',lower_back:'허리',hip:'골반·고관절',knee:'무릎',ankle:'발목'};
+const PORDER=Object.keys(PART);
+const CAT={cardio:'유산소',strength:'근력',yoga:'요가',pilates:'필라테스'};
+const CATD={cardio:'시간·강도 조절',strength:'횟수·세트 조절',yoga:'유지 시간·반복 조절',pilates:'매트·소도구 동작'};
+const LT={green:{t:'초록',k:'g',m:'잘하고 있어요! 다음엔 운동량을 조금 늘려요.'},yellow:{t:'노랑',k:'y',m:'지금 운동량이 딱 좋아요. 다음에도 그대로 해요.'},red:{t:'빨강',k:'r',m:'오늘은 무리였어요. 운동을 멈추고 다음엔 운동량을 줄여요.'}};
+const DAYS=[['mon','월'],['tue','화'],['wed','수'],['thu','목'],['fri','금'],['sat','토'],['sun','일']];
+const MIL=[{n:7,type:'day7',pts:100,badge:'7일 달성',col:'var(--y)'},{n:15,type:'day15',pts:200,badge:'보름 꾸준왕',col:'var(--g)'},{n:30,type:'day30',pts:500,badge:'한 달 재활 마스터',col:'var(--r)'}];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dayDiff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fmtD=s=>{const d=pd(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일'};
+const wk=s=>'일월화수목금토'[pd(s).getDay()];
+const pc=v=>v>=6?'red':v>=4?'yellow':'green';
+const pcv=v=>'var(--'+({red:'r',yellow:'y',green:'g'}[pc(v)])+')';
+
+const sb=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let EX={},EXL=[],PROFILES=[];
+let me=null; /* auth user */
+let S={pid:null,tab:'home',flow:null,chartPart:'all',more:false,auth:'login',busy:false,err:null};
+let P={sessions:[],plans:{},rewards:[],reminders:[]}; /* selected profile data */
+
+const prof=()=>PROFILES.find(p=>p.id===S.pid);
+const isMine=()=>!!me&&S.pid===me.id;
+const level=()=>prof()?.start_level??1;
+async function q(promise){const {data,error}=await promise;if(error)throw error;return data}
+
+/* ---------- load ---------- */
+async function loadBase(){
+  EXL=await q(sb.from('exercises').select('*').order('id'));
+  EX=Object.fromEntries(EXL.map(e=>[e.id,e]));
+  await loadProfiles();
+}
+async function loadProfiles(){
+  PROFILES=await q(sb.from('profiles').select('*').order('is_demo').order('created_at'));
+  if(!S.pid||!PROFILES.some(p=>p.id===S.pid))S.pid=(me&&PROFILES.some(p=>p.id===me.id))?me.id:PROFILES.find(p=>p.is_demo)?.id;
+  const sel=document.getElementById('who');
+  sel.innerHTML=PROFILES.map(p=>`<option value="${esc(p.id)}">${me&&p.id===me.id?'나: ':''}${esc(p.nickname)}${p.is_demo?' (체험'+(p.age_group?' · '+esc(p.age_group):'')+')':''}</option>`).join('');
+  sel.value=S.pid;
+}
+async function loadP(){
+  const pid=S.pid;if(!pid)return;
+  const [ss,pl,rw,rm]=await Promise.all([
+    q(sb.from('workout_sessions').select('id,user_id,workout_date,category,exercise_ids,completed,light,stopped_early,memo,created_at,pain_records(body_part,pain_before,pain_after)').eq('user_id',pid).order('workout_date').order('created_at')),
+    q(sb.from('user_plans').select('*').eq('user_id',pid)),
+    q(sb.from('rewards').select('*').eq('user_id',pid).order('achieved_at')),
+    q(sb.from('reminders').select('*').eq('user_id',pid).order('id'))]);
+  if(pid!==S.pid)return;
+  P.sessions=ss.map(s=>({id:s.id,date:s.workout_date,cat:s.category,ex:s.exercise_ids||[],done:s.completed,light:s.light,stop:s.stopped_early,memo:s.memo,
+    mine:!!me&&s.user_id===me.id,pains:(s.pain_records||[]).map(x=>({p:x.body_part,b:x.pain_before,a:x.pain_after})).sort((a,b)=>PORDER.indexOf(a.p)-PORDER.indexOf(b.p))}));
+  P.plans=Object.fromEntries(pl.map(r=>[r.exercise_id,{reps:r.reps,sets:r.sets,dur:r.duration_min,hold:r.hold_sec,rest:r.rest_sec}]));
+  P.rewards=rw.map(r=>{const m=MIL.find(x=>x.type===r.reward_type)||MIL[0];return {...m,pts:r.points,date:ymd(new Date(r.achieved_at))}});
+  P.reminders=rm.map(r=>({id:r.id,time:String(r.remind_time).slice(0,5),days:r.days||[],on:r.enabled}));
+}
+async function refresh(){try{await loadProfiles();await loadP()}catch(e){fail(e)}render()}
+function fail(e){console.error(e);toast('서버와 통신하지 못했어요: '+(e?.message||'알 수 없는 오류'))}
+
+/* ---------- derived ---------- */
+const sessions=()=>P.sessions;
+function basePlan(e){return {reps:e.base_reps,sets:e.base_sets,dur:e.base_duration_min,hold:e.hold_sec,rest:e.rest_sec}}
+const planOf=id=>P.plans[id]||basePlan(EX[id]);
+function amt(e,p){
+  if(e.category==='cardio')return p.dur+'분 · '+(e.intensity||'편한 속도');
+  if(e.category==='strength')return p.reps+'회 × '+p.sets+'세트';
+  return p.hold+'초 유지 × '+p.reps+'회';
+}
+const points=()=>prof()?.total_points??0;
+function streak(){
+  const ds=[...new Set(sessions().filter(s=>s.done).map(s=>s.date))].sort();
+  if(!ds.length)return 0;const last=ds[ds.length-1];if(dayDiff(last,today())>1)return 0;
+  let n=1;for(let i=ds.length-1;i>0;i--){if(dayDiff(ds[i-1],ds[i])===1)n++;else break}
+  return n;
+}
+function recommend(parts,cat,pt){
+  const sel=Object.keys(parts);const severe=sel.filter(p=>parts[p]>=6);const lv=level();
+  const list=[],out=[];
+  for(const e of EXL){
+    if(e.category!==cat)continue;if(cat==='pilates'&&pt&&e.pilates_type!==pt)continue;
+    const hit=(e.target_parts||[]).filter(p=>sel.includes(p));if(!hit.length)continue;
+    const bad=(e.avoid_parts||[]).filter(p=>severe.includes(p));
+    if(bad.length)out.push({e,why:bad.map(p=>PART[p]).join('·')+' 통증이 6점 이상이라 제외'});
+    else if(e.level>lv)out.push({e,why:e.level+'단계 운동이라 단계가 오르면 열려요'});
+    else list.push({e,hit});
+  }
+  list.sort((a,b)=>b.hit.length-a.hit.length);
+  return {list:list.slice(0,3),out};
+}
+
+/* ---------- icons & drawings ---------- */
+const I={
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ bang:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M12 5v9M12 19v.5"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ bolt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
+ drop:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></svg>',
+ flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-3 2-4.5 2-7 2 1 3 3 3 5 1-2 0-6 0-9z"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+ heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+ hour:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>',
+ user:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+function lamps(l){return `<div class="tl" aria-hidden="true">${['r','y','g'].map(k=>`<div class="lamp ${k}${l&&LT[l].k===k?' on':''}"></div>`).join('')}</div>`}
+/* 큰 일러스트: 운동 종류별 사람 실루엣 */
+function art(cat,cls='art'){
+  const skin='#f4c7a1',hair='#3b2a26',top={cardio:'#ffffff',strength:'#5a6170',yoga:'#ffffff',pilates:'#ffffff'}[cat],pants={cardio:'#e9e3f5',strength:'#f2f0f7',yoga:'#f6c9d9',pilates:'#3e3a52'}[cat];
+  const P={
+   cardio:`<ellipse cx="130" cy="186" rx="70" ry="8" fill="rgba(0,0,0,.08)"/>
+    <path d="M118 118 L100 150 L86 182" stroke="${pants}" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M122 118 L146 146 L166 176" stroke="${pants}" stroke-width="16" stroke-linecap="round" fill="none"/>
+    <path d="M80 184h16M160 180l14-4" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M128 70 C120 90 116 104 120 122" stroke="${top}" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <path d="M126 78 L104 98 L96 84" stroke="${skin}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M128 80 L150 96 L158 114" stroke="${skin}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="134" cy="50" r="13" fill="${skin}"/><path d="M122 46 q8-16 24-6 q-6 0-10 4 q-6-2-14 2z" fill="${hair}"/><path d="M146 44 q10 2 12 12" stroke="${hair}" stroke-width="6" stroke-linecap="round" fill="none"/>`,
+   strength:`<ellipse cx="130" cy="188" rx="80" ry="7" fill="rgba(0,0,0,.08)"/>
+    <path d="M70 178 L120 150" stroke="${pants}" stroke-width="18" stroke-linecap="round"/><path d="M120 150 L150 120 L176 150 L184 180" stroke="${pants}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M70 178 L118 150" stroke="${top}" stroke-width="20" stroke-linecap="round"/>
+    <path d="M92 168 L104 186" stroke="${skin}" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="58" cy="176" r="13" fill="${skin}"/><path d="M46 172 q6-16 22-8 q-8 2-10 8z" fill="${hair}"/>
+    <circle cx="130" cy="104" r="16" fill="#2bb3a3"/><path d="M122 104 h16" stroke="rgba(255,255,255,.5)" stroke-width="3"/>`,
+   yoga:`<ellipse cx="130" cy="188" rx="80" ry="7" fill="rgba(0,0,0,.08)"/>
+    <path d="M86 184 L96 140" stroke="${skin}" stroke-width="9" stroke-linecap="round"/><path d="M178 184 L170 146" stroke="${pants}" stroke-width="16" stroke-linecap="round"/>
+    <path d="M96 138 Q132 104 168 144" stroke="${top}" stroke-width="22" stroke-linecap="round" fill="none"/>
+    <path d="M160 140 L176 184" stroke="${pants}" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="84" cy="150" r="13" fill="${skin}"/><path d="M72 146 q6-14 22-8 q-8 2-12 8z" fill="${hair}"/><path d="M76 160 q-4 14 2 22" stroke="${hair}" stroke-width="6" fill="none" stroke-linecap="round"/>`,
+   pilates:`<ellipse cx="130" cy="188" rx="85" ry="7" fill="rgba(0,0,0,.08)"/>
+    <rect x="40" y="178" width="180" height="8" rx="4" fill="rgba(255,255,255,.7)"/>
+    <path d="M70 172 L140 172" stroke="${top}" stroke-width="20" stroke-linecap="round"/>
+    <path d="M140 170 L170 132 L206 120" stroke="${pants}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M100 170 L96 132 L86 112" stroke="${skin}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="58" cy="168" r="13" fill="${skin}"/><path d="M46 164 q6-14 22-8 q-8 2-12 8z" fill="${hair}"/>
+    <circle cx="212" cy="112" r="16" fill="none" stroke="#7c5cd6" stroke-width="6"/>`};
+  return `<svg class="${cls}" viewBox="0 0 260 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${P[cat]}</svg>`;
+}
+const HS={front:[['neck',100,74],['shoulder',63,96],['shoulder',137,96],['elbow',47,150],['elbow',153,150],['wrist',38,196],['wrist',162,196],['hip',100,204],['knee',82,282],['knee',118,282],['ankle',84,360],['ankle',116,360]],
+          back:[['neck',100,74],['shoulder',63,96],['shoulder',137,96],['back',100,122],['elbow',47,150],['elbow',153,150],['lower_back',100,166],['wrist',38,196],['wrist',162,196],['hip',100,212],['knee',82,282],['knee',118,282],['ankle',84,360],['ankle',116,360]]};
+function bodySvg(view,parts){
+  const body=`<g class="bd"><circle cx="100" cy="40" r="24"/><rect x="90" y="60" width="20" height="16" rx="4"/>
+  <path d="M64 84 Q100 74 136 84 Q146 88 146 100 L140 190 Q100 204 60 190 L54 100 Q54 88 64 84Z"/>
+  <path d="M58 90 Q44 96 44 112 L36 196 Q36 206 44 204 L54 150 L62 110Z"/><path d="M142 90 Q156 96 156 112 L164 196 Q164 206 156 204 L146 150 L138 110Z"/>
+  <path d="M62 186 L98 196 L94 290 L92 370 Q92 382 82 382 Q72 382 74 370 L70 290Z"/><path d="M138 186 L102 196 L106 290 L108 370 Q108 382 118 382 Q128 382 126 370 L130 290Z"/>
+  ${view==='back'?'<path d="M100 88 V186" stroke-dasharray="5 5"/>':'<path d="M90 30 q10 8 20 0" fill="none"/>'}</g>`;
+  const hs=HS[view].map(([p,x,y])=>{const on=p in parts;return `<g class="hs${on?' sel':''}" data-act="part:${p}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${PART[p]}"><circle cx="${x}" cy="${y}" r="14" ${on?`style="fill:${pcv(parts[p])}"`:''}/><text x="${x}" y="${y+28}" text-anchor="middle">${p==='hip'?'골반':PART[p]}</text></g>`}).join('');
+  return `<svg class="fig" viewBox="0 0 200 400" role="group" aria-label="전신 그림 ${view==='front'?'앞':'뒤'}">${body}${hs}</svg>`;
+}
+function badge(m){
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 40 L14 62 L24 56 L30 62 L32 44Z M44 40 L50 62 L40 56 L34 62 L32 44Z" fill="${m.col}" opacity=".7"/><circle cx="32" cy="28" r="22" fill="${m.col}"/><circle cx="32" cy="28" r="15" fill="none" stroke="#fff" stroke-width="3"/><text x="32" y="34" text-anchor="middle" font-size="16" font-weight="700" font-family="Poppins,sans-serif" fill="#fff">${m.n}</text></svg>`;
+}
+const LIGHTIC={green:I.check,yellow:I.bang,red:I.x};
+function dayLight(d){const ss=sessions().filter(s=>s.date===d);if(!ss.length)return null;return ss.some(s=>s.light==='red')?'red':ss.some(s=>s.light==='yellow')?'yellow':'green'}
+function smooth(pts){if(pts.length<2)return '';let d=`M${pts[0][0]},${pts[0][1]}`;
+  for(let i=0;i<pts.length-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2;
+    d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}return d}
+
+/* ---------- views ---------- */
+function chrome(){
+  const a=document.getElementById('acct');const mine=me&&PROFILES.find(p=>p.id===me.id);
+  if(me){a.textContent=(mine?.nickname||'나').slice(0,1);a.setAttribute('aria-label','내 계정')}else{a.innerHTML=I.user;a.setAttribute('aria-label','로그인')}
+  const bar=document.getElementById('demoBar');
+  bar.innerHTML=prof()?.is_demo&&!S.flow?`<div class="demo row" style="gap:4px">체험 사용자 기록을 보는 중 ${me?'<button data-act="mine">내 기록 보기</button>':'<button data-act="tab:auth">로그인하고 내 기록 남기기</button>'}</div>`:'';
+}
+function home(){
+  const ss=sessions();const last=ss[ss.length-1];const t=today();
+  const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return ymd(d)});
+  const recent=[...ss].reverse().find(s=>s.done)||last;
+  const lastBy={};for(const s of ss)for(const x of s.pains)lastBy[x.p]={...x,date:s.date};
+  const cta=isMine()?'오늘 운동 시작':me?'내 계정으로 운동 시작':'로그인하고 운동 시작';
+  return `<section><h1>대시보드</h1>
+   <div class="row sb" style="margin-top:18px"><span class="lbl">스케줄</span><span class="small muted">최근 7일 판정</span></div>
+   <div class="days">${days.map(d=>{const l=dayLight(d);const isT=d===t;return `<div class="dp ${l||'none'}${isT?' today':''}" aria-label="${fmtD(d)} ${l?LT[l].t:'기록 없음'}">${wk(d)}<i>${l?LIGHTIC[l]:''}</i></div>`}).join('')}</div></section>
+   <section class="card"><div class="row sb"><div class="stat"><span class="bub" style="background:var(--bs);color:var(--b)">${I.drop}</span><div><span class="big-n" id="avgN">-</span><div class="unit">평균 통증 (운동 후)</div></div></div>
+   ${last?`<span class="pill" style="background:${({green:'var(--gs)',yellow:'var(--ys)',red:'var(--rs)'})[last.light]};color:${({green:'#3a8f2e',yellow:'#9a6400',red:'#c2183b'})[last.light]}"><span class="dot ${last.light}"></span>${LT[last.light].t}불</span>`:''}</div>
+   <svg class="chart" id="dash" role="img" aria-label="최근 통증 추이 그래프"></svg></section>
+   <section><div class="row sb" style="margin-bottom:12px"><h2>다음 운동</h2><button class="cta blue" data-act="start" style="min-height:44px;padding:8px 16px;font-size:15px">${cta}</button></div>
+   <div class="hscroll">${(recent?recent.ex.filter(id=>EX[id]):[]).map(id=>{const e=EX[id];const p=planOf(id);const s=e.category==='cardio'?[p.dur,'분']:e.category==='strength'?[p.reps,'회']:[p.hold,'초'];
+     return `<button class="pc bg-${e.category}" data-act="start" aria-label="${esc(e.name)} 운동 시작">${art(e.category)}<span class="bd1">${s[0]}<small>${s[1]}</small></span><span class="bd2">${CAT[e.category]}</span><span class="nm">${esc(e.name)}</span><span class="go">${I.heart}</span></button>`}).join('')||`<button class="pc bg-cardio" data-act="start">${art('cardio')}<span class="nm">첫 운동을 시작해 보세요</span><span class="go">${I.play}</span></button>`}</div></section>
+   ${pinkCard()}
+   <section><h2 style="margin-bottom:12px">부위별 최근 통증</h2><div class="grid2">${Object.entries(lastBy).map(([p,x])=>`<div class="card row sb" style="padding:14px 16px"><div><b>${PART[p]}</b><div class="muted small">${fmtD(x.date)} · 운동 전 ${x.b}점</div></div><div class="row" style="gap:6px"><span class="dot ${pc(x.a)}"></span><span class="big-n" style="font-size:26px">${x.a}</span></div></div>`).join('')||'<div class="card muted">아직 기록이 없어요.</div>'}</div></section>
+   <section class="card"><h3>신호등은 이렇게 판정해요</h3><div class="hist" style="margin-top:12px;gap:8px">
+   <div class="rule"><span class="dot green"></span><span><b>초록</b> 운동 후 0~3점, 전보다 늘지 않음 → 다음엔 조금 늘려요</span></div>
+   <div class="rule"><span class="dot yellow"></span><span><b>노랑</b> 운동 후 4~5점이거나 1~2점 늘어남 → 그대로 유지</span></div>
+   <div class="rule"><span class="dot red"></span><span><b>빨강</b> 운동 후 6점 이상이거나 3점 이상 늘어남 → 멈추고 줄여요</span></div></div>
+   <p class="note">판정과 운동량 조절은 서버(Supabase)에서 계산해요. 통증이 계속되거나 붓기·저림이 있으면 의료진과 상담하세요.</p></section>`;
+}
+function pinkCard(){
+  const days=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-29+i);return ymd(d)});
+  return `<section class="pink"><div class="row sb"><div class="stat"><span class="bub" style="color:#c2185b">${I.bolt}</span><div><span class="big-n">${points().toLocaleString()}</span><div class="unit" style="color:#7a2a63">포인트</div></div></div><div style="text-align:right"><b style="font-size:24px">${streak()}일</b><div class="small" style="color:#7a2a63">연속 운동</div></div></div>
+   <div class="bars" aria-label="최근 30일 운동 기록">${days.map(d=>{const l=dayLight(d);return `<i class="${l==='red'?'red':l?'on':''}" style="height:${l==='red'?30:l?(l==='green'?100:70):12}%"></i>`}).join('')}</div>
+   <div class="row sb small" style="margin-top:6px;color:#7a2a63"><span>30일 전</span><span>흰 막대: 운동 완료 · 진한 막대: 중단</span><span>오늘</span></div></section>`;
+}
+function authView(){
+  if(me)return `<section class="card"><h2>내 계정</h2><p class="muted" style="margin:8px 0 16px">${esc(me.email||'')}</p>
+    <div class="field"><label for="nick"><b>닉네임</b></label><input id="nick" maxlength="20" value="${esc(PROFILES.find(p=>p.id===me.id)?.nickname||'')}"></div>
+    <div class="row"><button class="cta" data-act="save-nick">닉네임 저장</button><button class="cta alt" data-act="logout">로그아웃</button></div></section>`;
+  const su=S.auth==='signup';
+  return `<section><h1>${su?'회원가입':'로그인'}</h1><p class="muted" style="margin:8px 0 18px">${su?'내 운동 기록을 저장하려면 계정을 만들어 주세요. 기록은 나만 볼 수 있어요.':'로그인하면 내 운동 기록이 저장돼요.'}</p>
+   <form id="authForm" class="card" novalidate>
+   ${su?'<div class="field"><label for="a-nick"><b>닉네임</b></label><input id="a-nick" maxlength="20" autocomplete="nickname" placeholder="예: 새싹" required></div>':''}
+   <div class="field"><label for="a-email"><b>이메일</b></label><input id="a-email" type="email" autocomplete="email" required></div>
+   <div class="field"><label for="a-pw"><b>비밀번호</b> <span class="muted small">(6자 이상)</span></label><input id="a-pw" type="password" minlength="6" autocomplete="${su?'new-password':'current-password'}" required></div>
+   <p id="authMsg" class="small" role="status" style="min-height:1.5em;margin-bottom:8px"></p>
+   <button class="cta blue" type="submit" style="width:100%" ${S.busy?'disabled':''}>${su?'가입하기':'로그인'}</button></form>
+   <button class="cta alt" style="width:100%;margin-top:12px" data-act="auth-mode">${su?'이미 계정이 있어요 · 로그인':'처음이에요 · 회원가입'}</button>
+   <p class="note">실제 이름이나 건강정보 대신 닉네임을 쓰세요.</p></section>`;
+}
+function bar(n){return `<div class="steps" aria-label="${n}/5 단계">${[1,2,3,4,5].map(i=>`<span class="${i<=n?'on':''}"></span>`).join('')}</div>`}
+function fParts(){
+  const f=S.flow;const sel=PORDER.filter(p=>p in f.parts);const mx=Math.max(0,...sel.map(p=>f.parts[p]));
+  return `${bar(1)}<h1 style="font-size:32px">어디가 아픈가요?</h1><p class="muted" style="margin:6px 0 16px">그림에서 아픈 곳을 눌러 고르고, 지금 통증을 0~10점으로 알려 주세요.</p>
+  <div class="body"><div class="card" style="background:linear-gradient(170deg,var(--sky),var(--card) 70%)"><div class="row" style="justify-content:center;margin-bottom:8px">
+   <button class="chip" data-act="view:front" aria-pressed="${f.view==='front'}">앞모습</button><button class="chip" data-act="view:back" aria-pressed="${f.view==='back'}">뒷모습</button></div>
+   ${bodySvg(f.view,f.parts)}
+   <div class="row" style="gap:6px;margin-top:10px;justify-content:center">${PORDER.map(p=>`<button class="chip" data-act="part:${p}" aria-pressed="${p in f.parts}">${PART[p]}</button>`).join('')}</div></div>
+  <div><div class="pain">${sel.map(p=>painRow(p,f.parts[p],'b')).join('')||'<div class="card muted">아직 고른 부위가 없어요.</div>'}</div>
+  <div id="preAlert">${preAlert(mx,sel)}</div>
+  <div class="nav2"><button class="cta alt" data-act="cancel">그만두기</button><button class="cta blue" data-act="go:type" ${!sel.length||mx>=8?'disabled':''}>다음</button></div></div></div>`;
+}
+function preAlert(mx,sel){
+  if(mx>=8)return `<div class="alert red">통증이 8점 이상인 부위가 있어요. 오늘은 운동하지 말고 쉬세요. 통증이 계속되면 의료진과 상담하세요.</div>`;
+  const sv=sel.filter(p=>S.flow.parts[p]>=6);
+  if(sv.length)return `<div class="alert yellow">${sv.map(p=>PART[p]).join('·')} 통증이 6점 이상이라 그 부위에 부담되는 운동은 빼고 추천할게요.</div>`;
+  return '';
+}
+function painRow(p,v,k){
+  return `<div class="pr"><div class="hd"><label for="pain-${k}-${p}"><b>${PART[p]}</b> <span class="muted small">${k==='b'?'운동 전':'운동 후'}</span></label><span class="v" id="pv-${k}-${p}" style="color:${pcv(v)}">${v}</span></div>
+  <input type="range" min="0" max="10" step="1" id="pain-${k}-${p}" data-pain="${k}:${p}" value="${v}" aria-valuetext="${v}점">
+  <div class="row muted small sb"><span>0 안 아파요</span><span>10 아주 심해요</span></div></div>`;
+}
+function fType(){
+  const f=S.flow;
+  return `${bar(2)}<h1 style="font-size:32px">어떤 운동을 할까요?</h1><p class="muted" style="margin:6px 0 16px">${PORDER.filter(p=>p in f.parts).map(p=>`<span class="tag">${PART[p]} ${f.parts[p]}점</span>`).join('')}</p>
+  <div class="types">${Object.keys(CAT).map(c=>`<button class="type bg-${c}" data-act="cat:${c}" aria-pressed="${f.cat===c}">${art(c,'')}<b style="color:#1b2232">${CAT[c]}</b><span>${CATD[c]}</span></button>`).join('')}</div>
+  ${f.cat==='pilates'?`<div class="row" style="margin-top:14px">${[['','전체'],['mat','매트'],['prop','소도구 (링·볼·밴드·폼롤러)']].map(([k,t])=>`<button class="chip" data-act="pt:${k}" aria-pressed="${(f.pt||'')===k}">${t}</button>`).join('')}</div>`:''}
+  <div class="nav2"><button class="cta alt" data-act="go:parts">이전</button><button class="cta blue" data-act="go:plan" ${f.cat?'':'disabled'}>추천 보기</button></div>`;
+}
+function fPlan(){
+  const f=S.flow;const r=recommend(f.parts,f.cat,f.pt);f.ex=r.list.map(x=>x.e.id);const n=sessions().length+1;
+  return `${bar(3)}<h1 style="font-size:36px">${n}일차</h1>
+  <div class="row" style="margin:14px 0 20px"><span class="pill p-lav">${I.flame}연속 ${streak()}일</span><span class="pill p-sky">${CAT[f.cat]}</span><span class="pill p-mint">${level()}단계</span></div>
+  <div class="list">${r.list.map((x,i)=>{const p=planOf(x.e.id);return `<div class="ex"><div class="thumb bg-${x.e.category}">${art(x.e.category,'')}</div><div><b>${esc(x.e.name)}</b>
+   <div class="meta"><span>${I.clock}${amt(x.e,p)}</span><span>${I.bolt}${x.hit.map(z=>PART[z]).join('·')}</span></div></div><span class="st-ic" style="background:var(--b)">${i+1}</span></div>`}).join('')||'<p class="muted">조건에 맞는 운동이 없어요. 다른 운동 종류를 골라 보세요.</p>'}</div>
+  ${r.out.length?`<details class="card" style="margin-top:18px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;gap:8px"><span class="st-ic" style="background:var(--r)">${I.x}</span><b>이번엔 빠진 운동 ${r.out.length}개</b></summary>${r.out.map(x=>`<div class="chg"><span>${esc(x.e.name)}</span><span class="muted small">${esc(x.why)}</span></div>`).join('')}</details>`:''}
+  <div class="nav2"><button class="cta alt" data-act="go:type">이전</button><button class="cta blue" data-act="go:do" ${r.list.length?'':'disabled'}>운동 시작</button></div>`;
+}
+function initTimer(){
+  const f=S.flow;const e=EX[f.ex[f.i]];const p=planOf(e.id);const rest=f.rest[e.id]??p.rest??30;
+  if(e.category==='cardio')f.t={mode:'run',total:p.dur*60,left:p.dur*60,run:false};
+  else if(e.category==='strength')f.t={mode:'rest',total:rest,left:rest,run:false,set:0,sets:p.sets,reps:p.reps};
+  else f.t={mode:'hold',total:p.hold,left:p.hold,run:false,rep:0,reps:p.reps};
+  f.t.eid=e.id;
+}
+function fDo(){
+  const f=S.flow;const e=EX[f.ex[f.i]];const p=planOf(e.id);if(!f.t||f.t.eid!==e.id)initTimer();
+  const t=f.t;const c=e.category;
+  const lab=c==='cardio'?'운동 시간':c==='strength'?'세트 사이 쉬는 시간':'동작 유지 시간';
+  const unit=c==='cardio'?'1분':c==='strength'?'10초':'5초';
+  const tiles=c==='cardio'?[[I.clock,'var(--mint)','#3a8f2e',p.dur+'분','운동 시간'],[I.bolt,'var(--peach)','var(--o)',esc(e.intensity||'편한 속도'),'강도']]
+    :c==='strength'?[[I.layers,'var(--lav)','#7a4fd0',p.reps+'회 × '+p.sets,'횟수 × 세트'],[I.hour,'var(--pinkS)','#d03a8c',(f.rest[e.id]??p.rest)+'초','쉬는 시간']]
+    :[[I.hour,'var(--pinkS)','#d03a8c',p.hold+'초','유지 시간'],[I.layers,'var(--lav)','#7a4fd0',p.reps+'회','반복 횟수']];
+  const ctr=c==='strength'?`<div class="setdots" aria-label="세트">${Array.from({length:t.sets},(_,i)=>`<i class="${i<t.set?'on':''}"></i>`).join('')}</div><p class="small muted">완료 ${t.set} / ${t.sets}세트</p>
+   <button class="cta blue" data-act="setdone" ${t.set>=t.sets?'disabled':''}>${t.set>=t.sets?'모든 세트 완료':(t.set+1)+'세트 끝! 쉬기 시작'}</button>`
+   :c==='cardio'?'':`<p>${t.reps}회 중 <b id="repN">${t.rep}</b>회 완료</p>`;
+  return `${bar(4)}<div class="hero-ex bg-${c}">${art(c)}<div class="cap"><b>운동 ${f.i+1}/${f.ex.length} · ${esc(e.name)}</b><span>${(e.target_parts||[]).map(x=>PART[x]).join('·')}${e.equipment?' · 준비물 '+esc(e.equipment):''}</span></div></div>
+  <div class="tiles">${tiles.map(([ic,bg,col,v,l])=>`<div class="tile"><span class="bub" style="background:${bg};color:${col}">${ic}</span><div><b>${v}</b><small>${l}</small></div></div>`).join('')}</div>
+  <section class="card timer" style="margin-top:18px"><span class="muted">${lab}</span>
+   <div class="ring"><svg viewBox="0 0 200 200"><circle class="bgc" cx="100" cy="100" r="84"/><circle class="fg" id="ringFg" cx="100" cy="100" r="84" stroke-dasharray="527.8" stroke-dashoffset="0"/></svg>
+   <div class="t"><b id="tLeft">0:00</b><span class="muted small" id="tState">준비</span></div></div>
+   <div class="tb"><button data-act="t-minus" aria-label="시간 줄이기">−${unit}</button><button data-act="t-toggle" id="tBtn" style="background:var(--b);color:#fff">시작</button><button data-act="t-plus" aria-label="시간 늘리기">+${unit}</button><button data-act="t-reset">처음부터</button></div>
+   ${ctr}<p class="note">끝나면 소리와 진동으로 알려 드려요(기기가 지원할 때).</p></section>
+  <section class="card"><h3>동작 순서</h3><ol class="st">${(e.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+   <div class="cau"><b>주의할 점</b><ul style="margin:4px 0 0;padding-left:20px">${(e.cautions||[]).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+   <p class="note">그림은 예시예요. 실제 서비스에서는 운동별 영상이 들어갈 자리예요.</p></section>
+  <button class="stopbtn" data-act="stop">통증이 심해졌어요 · 운동 멈추기</button>
+  <div class="nav2"><button class="cta alt" data-act="exgo:${f.i-1}" ${f.i?'':'disabled'}>이전 운동</button>${f.i<f.ex.length-1?`<button class="cta blue" data-act="exgo:${f.i+1}">다음 운동</button>`:`<button class="cta blue" data-act="go:after">운동 끝 · 통증 입력</button>`}</div>`;
+}
+function fAfter(){
+  const f=S.flow;const sel=PORDER.filter(p=>p in f.parts);
+  return `${bar(5)}<h1 style="font-size:32px">${f.stop?'운동을 멈췄어요':'수고했어요!'}</h1><p class="muted" style="margin:6px 0 16px">${f.stop?'무리하지 않은 건 잘한 일이에요. 지금 통증 점수를 알려 주세요.':'지금 통증을 알려 주면 운동 전과 비교해 신호등을 판정해요.'}</p>
+  <div class="pain">${sel.map(p=>painRow(p,f.after[p],'a')+`<p class="muted small" style="margin:-4px 0 0 16px">운동 전 ${f.parts[p]}점</p>`).join('')}</div>
+  <div class="field" style="margin-top:16px"><label for="memo"><b>한 줄 메모</b> <span class="muted small">(선택)</span></label>
+  <input id="memo" type="text" maxlength="60" value="${esc(f.memo||'')}" placeholder="예: 계단 오를 때 덜 아팠어요"></div>
+  <div class="nav2"><button class="cta alt" data-act="go:do" ${f.stop?'disabled':''}>운동으로 돌아가기</button><button class="cta blue" data-act="finish" ${S.busy?'disabled':''}>${S.busy?'저장하는 중…':'판정 받기'}</button></div>`;
+}
+function fResult(){
+  const r=S.flow.result;const L=LT[r.light];
+  return `<div class="big ${r.light}">${lamps(r.light)}<div><span class="muted">오늘의 판정</span><h1 style="font-size:36px">${L.t}불</h1><p>${L.m}</p></div></div>
+  ${r.light==='red'?`<div class="alert red"><b>운동 중단 안내</b><br>오늘은 더 운동하지 말고 쉬세요. 아픈 곳에 무리가 가는 자세를 피하고, 통증이 이틀 넘게 계속되거나 붓기·저림·열감이 있으면 병원이나 물리치료사와 상담하세요.</div>`:''}
+  <section class="card" style="margin-top:18px"><h3>부위별 통증</h3>${r.pains.map(x=>`<div class="chg"><span class="row" style="gap:8px"><span class="dot ${pc(x.a)}"></span><b>${PART[x.p]}</b></span><span>${x.b}점 → <b>${x.a}점</b> <span class="${x.a<x.b?'up':x.a>x.b?'down':'muted'}">${x.a<x.b?'좋아짐':x.a>x.b?'+'+(x.a-x.b):'같음'}</span></span></div>`).join('')}</section>
+  <section class="card"><h3>다음 운동량</h3>${r.chg.map(c=>`<div class="chg"><b>${esc(c.n)}</b><span>${c.a} → <span class="${c.d>0?'up':c.d<0?'down':''}">${c.b}</span></span></div>`).join('')}<p class="note">서버에 저장됐어요.</p></section>
+  <div class="nav2"><button class="cta alt" data-act="tab:log">기록 보기</button><button class="cta blue" data-act="tab:home">대시보드로</button></div>`;
+}
+function log(){
+  const ss=sessions().slice().reverse();const show=S.more?ss:ss.slice(0,10);
+  const parts=[...new Set(ss.flatMap(s=>s.pains.map(x=>x.p)))].sort((a,b)=>PORDER.indexOf(a)-PORDER.indexOf(b));
+  const cnt={green:0,yellow:0,red:0};ss.forEach(s=>cnt[s.light]++);
+  return `<section><h1>기록</h1><p class="muted" style="margin:6px 0 14px">운동 후 통증 점수 · 배경색은 신호등 구간이에요</p>
+   <div class="row" style="gap:6px;margin-bottom:12px"><button class="chip" data-act="cp:all" aria-pressed="${S.chartPart==='all'}">전체</button>${parts.map(p=>`<button class="chip" data-act="cp:${p}" aria-pressed="${S.chartPart===p}">${PART[p]}</button>`).join('')}</div>
+   <div class="card">${ss.length?'<svg class="chart" id="chart" style="height:230px" role="img" aria-label="부위별 통증 그래프"></svg>':'<p class="muted">운동을 기록하면 그래프가 그려져요.</p>'}</div></section>
+   <section><div class="row sb" style="margin-bottom:14px"><h2>운동 ${ss.length}회</h2>
+   <div class="legend3"><span class="row" style="gap:4px"><span class="dot green"></span>${cnt.green}</span><span class="row" style="gap:4px"><span class="dot yellow"></span>${cnt.yellow}</span><span class="row" style="gap:4px"><span class="dot red"></span>${cnt.red}</span></div></div>
+   <div class="hist">${show.map(s=>`<div class="hi"><div class="dt ${s.light}">${(pd(s.date).getMonth()+1)+'/'+pd(s.date).getDate()}<small>${wk(s.date)}요일</small></div>
+   <div><div class="row" style="gap:6px"><b>${CAT[s.cat]} · ${LT[s.light].t}</b>${s.stop?'<span class="tag" style="background:var(--rs);color:var(--r)">중단</span>':''}</div>
+   <div class="small">${s.pains.map(x=>`${PART[x.p]} ${x.b}→${x.a}`).join(' · ')}</div>
+   <div class="muted small">${s.ex.map(id=>esc(EX[id]?.name)).join(', ')}${s.memo?' · “'+esc(s.memo)+'”':''}</div></div>
+   ${s.mine?`<button class="del" data-act="del:${s.id}" aria-label="이 기록 삭제">삭제</button>`:'<span></span>'}</div>`).join('')}</div>
+   ${ss.length>10?`<button class="cta alt" style="width:100%;margin-top:14px" data-act="more">${S.more?'접기':'전체 기록 보기'}</button>`:''}</section>`;
+}
+function reward(){
+  const rw=P.rewards;const st=streak();const nx=MIL.find(m=>!rw.some(r=>r.type===m.type));
+  return `<h1 style="margin-bottom:16px">보상</h1>${pinkCard()}
+   ${nx?`<section class="card"><div class="row sb"><b>${nx.n}일 달성까지 ${Math.max(0,nx.n-st)}일</b><span class="pill p-mint">+${nx.pts}P</span></div><div class="bar" style="background:var(--line);margin-top:12px"><i style="width:${Math.min(100,st/nx.n*100)}%;background:var(--g)"></i></div></section>`:'<section class="card"><b>모든 보상을 받았어요. 대단해요!</b></section>'}
+   <section><h2 style="margin-bottom:12px">배지</h2><div class="badges">${MIL.map(m=>{const g=rw.find(r=>r.type===m.type);return `<div class="bdg${g?'':' lock'}">${badge(m)}<b>${m.badge}</b><span class="small muted">${g?fmtD(g.date)+' 획득':m.n+'일 연속'}</span><span class="small">+${m.pts}P</span></div>`}).join('')}</div></section>
+   <section class="card"><h3>보상 받은 기록</h3>${rw.length?rw.slice().reverse().map(r=>`<div class="chg"><span>${r.n}일 연속 달성${r.n>7?' · '+r.badge:''}</span><span><b>+${r.pts}P</b> <span class="muted small">${fmtD(r.date)}</span></span></div>`).join(''):'<p class="muted" style="margin-top:8px">7일 연속으로 운동하면 첫 보상을 받아요.</p>'}
+   <p class="note">보상은 서버가 연속 기록을 확인해서 줘요. 하루를 건너뛰거나 통증 때문에 중단하면 연속 일수가 다시 1일부터 시작돼요.</p></section>`;
+}
+function settings(){
+  const rs=P.reminders;const ro=!isMine();
+  return `<h1 style="margin-bottom:16px">설정</h1>${ro?`<div class="alert yellow">체험 사용자의 설정은 볼 수만 있어요. ${me?'위에서 "나"를 고르면 내 설정을 바꿀 수 있어요.':'로그인하면 내 설정을 저장할 수 있어요.'}</div>`:''}
+   <section class="card"><h3>시작 단계</h3><p class="muted small" style="margin:4px 0 12px">단계가 높을수록 어려운 운동까지 추천해요. 처음엔 1단계를 권해요.</p>
+   <div class="stepper"><button data-act="lv:-1" aria-label="단계 낮추기" ${ro?'disabled':''}>−</button><b>${level()}</b><button data-act="lv:1" aria-label="단계 올리기" ${ro?'disabled':''}>+</button><span class="muted">/ 5단계</span></div></section>
+   <section class="card"><div class="row sb"><h3>운동 알림</h3>${ro?'':'<button class="chip" data-act="rem-add">+ 알림 추가</button>'}</div>
+   ${rs.map((r,i)=>`<div class="rem"><div class="row sb"><label for="rt-${i}" class="small">알림 시각</label><input type="time" id="rt-${i}" data-rt="${i}" value="${esc(r.time)}" ${ro?'disabled':''}>
+   <button class="switch" role="switch" aria-checked="${r.on}" data-act="rem-on:${i}" aria-label="알림 켜기" ${ro?'disabled':''}></button>${ro?'':`<button class="del" data-act="rem-del:${i}">삭제</button>`}</div>
+   <div class="row" style="gap:6px">${DAYS.map(([k,t])=>`<button class="daybtn" data-act="rem-day:${i}:${k}" aria-pressed="${r.days.includes(k)}" ${ro?'disabled':''}>${t}</button>`).join('')}</div></div>`).join('')||'<p class="muted" style="margin-top:8px">설정한 알림이 없어요.</p>'}
+   <p class="note">알림 설정은 서버에 저장돼요. 실제 휴대폰 알림 기능은 아직 연결하지 않았어요.</p></section>
+   <section class="card"><h3>데이터 안내</h3><p class="small" style="margin-top:6px">체험 사용자 4명과 기록 50건은 시험용 가상 데이터예요. 누구나 볼 수 있지만 고칠 수는 없어요.</p>
+   <p class="small" style="margin-top:6px">내가 입력한 기록은 Supabase 데이터베이스에 저장되고, 접근 규칙(RLS) 때문에 나만 보고 지울 수 있어요.</p></section>`;
+}
+
+/* ---------- charts ---------- */
+const PCOL=['#f4566c','#6cc65a','#ff9a2e','#3d7ff5','#8a5cf0','#e2489e','#1b2232','#16a8a8','#b0652a'];
+function drawDash(){
+  const svg=document.getElementById('dash');if(!svg)return;
+  const W=svg.clientWidth||500,H=170,L=10,R=10,T=16,B=28;
+  const ss=sessions().slice(-8);const n=document.getElementById('avgN');
+  if(!ss.length){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle">운동을 기록하면 그래프가 그려져요</text>`;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);return}
+  const av=ss.map(s=>s.pains.length?s.pains.reduce((a,x)=>a+x.a,0)/s.pains.length:0);
+  if(n)n.textContent=av[av.length-1].toFixed(1)+'점';
+  const top=Math.max(5,Math.ceil(Math.max(...av))+1);const x=i=>L+(ss.length<2?(W-L-R)/2:(W-L-R)*i/(ss.length-1));const y=v=>T+(H-T-B)*(1-v/top);
+  const pts=av.map((v,i)=>[x(i),y(v)]);const lp=pts[pts.length-1];
+  let g=`<defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="var(--b)" stop-opacity=".15"/><stop offset=".8" stop-color="var(--b)"/><stop offset="1" stop-color="var(--b)" stop-opacity=".3"/></linearGradient></defs>`;
+  g+=`<path d="${smooth(pts)}" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/>`;
+  g+=`<circle cx="${lp[0]}" cy="${lp[1]}" r="9" fill="var(--card)" stroke="var(--b)" stroke-width="4"/>`;
+  ss.forEach((s,i)=>g+=`<text x="${x(i)}" y="${H-6}" text-anchor="${i===0?'start':i===ss.length-1?'end':'middle'}" style="${i===ss.length-1?'fill:var(--b);font-weight:700':''}">${pd(s.date).getMonth()+1}/${pd(s.date).getDate()}</text>`);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+function drawChart(){
+  const svg=document.getElementById('chart');if(!svg)return;
+  const W=svg.clientWidth||600,H=230,L=26,R=70,T=10,B=28;
+  const ss=sessions().slice(-30);if(!ss.length){svg.innerHTML='';return}
+  const parts=[...new Set(ss.flatMap(s=>s.pains.map(x=>x.p)))].filter(p=>S.chartPart==='all'||p===S.chartPart);
+  const n=ss.length;const x=i=>L+(n<2?(W-L-R)/2:(W-L-R)*i/(n-1));const y=v=>T+(H-T-B)*(1-v/10);
+  let g=`<rect x="${L}" y="${y(10)}" width="${W-L-R}" height="${y(6)-y(10)}" rx="8" fill="var(--rs)"/><rect x="${L}" y="${y(6)}" width="${W-L-R}" height="${y(4)-y(6)}" fill="var(--ys)"/><rect x="${L}" y="${y(4)}" width="${W-L-R}" height="${y(0)-y(4)}" rx="8" fill="var(--gs)"/>`;
+  for(const v of [0,4,6,10])g+=`<text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const step=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((W-L-R)/70))));
+  ss.forEach((s,i)=>{if(i%step===0||i===n-1)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${pd(s.date).getMonth()+1}/${pd(s.date).getDate()}</text>`});
+  const ends=[];
+  parts.forEach(p=>{const c=PCOL[PORDER.indexOf(p)];const pts=[];ss.forEach((s,i)=>{const r=s.pains.find(z=>z.p===p);if(r)pts.push([x(i),y(r.a),r.a])});
+    if(!pts.length)return;g+=`<path d="${smooth(pts)}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+    const l=pts[pts.length-1];g+=`<circle cx="${l[0]}" cy="${l[1]}" r="5" fill="var(--card)" stroke="${c}" stroke-width="3"/>`;ends.push({y:l[1],c,t:PART[p]+' '+l[2]})});
+  ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+  ends.forEach(e=>g+=`<text x="${W-R+8}" y="${e.y+4}" style="fill:${e.c};font-weight:700">${esc(e.t)}</text>`);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+const chartRO=new ResizeObserver(()=>{drawChart();drawDash()});
+
+/* ---------- render ---------- */
+function render(){
+  chrome();
+  const a=document.getElementById('app');const f=S.flow;
+  if(S.err){a.innerHTML=`<div class="alert red">${esc(S.err)}</div><button class="cta" data-act="retry">다시 시도</button>`;return}
+  if(!prof()&&S.tab!=='auth'){a.innerHTML='<p class="muted">불러오는 중…</p>';return}
+  a.innerHTML=f?({parts:fParts,type:fType,plan:fPlan,do:fDo,after:fAfter,result:fResult}[f.step])():({home,log,reward,set:settings,auth:authView}[S.tab])();
+  for(const t of ['home','log','reward','set']){const b=document.getElementById('t-'+t);if(!f&&S.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  chartRO.disconnect();for(const id of ['chart','dash']){const el=document.getElementById(id);if(el)chartRO.observe(el)}drawChart();drawDash();
+  if(f&&f.step==='do')paintTimer();
+}
+function toast(m){const l=document.getElementById('layer');l.innerHTML=`<div class="toast" role="status">${esc(m)}</div>`;clearTimeout(toast.t);toast.t=setTimeout(()=>{if(l.querySelector('.toast'))l.innerHTML=''},3000)}
+
+/* ---------- timer ---------- */
+let tick=null,actx=null;
+const fmtT=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+pad(s%60)};
+function paintTimer(){
+  const t=S.flow?.t;if(!t)return;const el=document.getElementById('tLeft');if(!el)return;
+  el.textContent=fmtT(t.left);const fg=document.getElementById('ringFg');
+  fg.setAttribute('stroke-dashoffset',String(527.8*(1-(t.total?t.left/t.total:0))));
+  fg.style.stroke=t.mode==='rest'?'var(--y)':'var(--g)';
+  document.getElementById('tState').textContent=t.run?(t.mode==='rest'?'쉬는 중':t.mode==='hold'?'유지하세요':'운동 중'):(t.left<=0?'끝!':'준비');
+  const b=document.getElementById('tBtn');if(b)b.textContent=t.run?'일시정지':(t.left<=0?'다시 시작':'시작');
+  const rn=document.getElementById('repN');if(rn)rn.textContent=t.rep;
+}
+function audio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}}
+function beep(){
+  try{[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.25,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d+.25);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.3)})}catch(e){}
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+}
+function runTimer(on){
+  const t=S.flow.t;clearInterval(tick);t.run=on;
+  if(on){if(t.left<=0)t.left=t.total;t.end=Date.now()+t.left*1000;
+    tick=setInterval(()=>{t.left=(t.end-Date.now())/1000;
+      if(t.left<=0){t.left=0;t.run=false;clearInterval(tick);beep();
+        if(t.mode==='hold'){t.rep=Math.min(t.reps,t.rep+1);toast(t.rep>=t.reps?'모든 반복을 마쳤어요!':t.rep+'회 완료! 잠깐 숨을 고르고 다시 시작하세요')}
+        else if(t.mode==='rest')toast(t.set>=t.sets?'수고했어요!':'쉬는 시간 끝! '+(t.set+1)+'세트를 시작하세요');
+        else toast('운동 시간 끝! 수고했어요');}
+      paintTimer()},250)}
+  paintTimer();
+}
+
+/* ---------- actions ---------- */
+function startFlow(){
+  if(!me){S.tab='auth';S.auth='login';render();toast('운동 기록을 저장하려면 먼저 로그인해 주세요');return}
+  if(!isMine()){S.pid=me.id;S.flow=null;refresh().then(startFlow);return}
+  const ss=sessions();const last=ss[ss.length-1];const parts={};
+  (last?last.pains:[]).forEach(x=>parts[x.p]=x.a);
+  S.flow={step:'parts',parts,view:'front',cat:last?.cat||null,pt:'',ex:[],i:0,rest:{},after:{},stop:false,memo:''};
+  window.scrollTo(0,0);render();
+}
+function go(step){
+  const f=S.flow;clearInterval(tick);
+  if(step==='do'&&f.step==='plan'){f.i=0;f.t=null}
+  if(step==='after'){if(f.t)f.t.run=false;for(const p in f.parts)if(!(p in f.after))f.after[p]=f.parts[p];for(const p in f.after)if(!(p in f.parts))delete f.after[p]}
+  f.step=step;window.scrollTo(0,0);render();
+}
+async function finish(){
+  const f=S.flow;if(S.busy)return;f.memo=(document.getElementById('memo')?.value||'').trim();
+  const pains=PORDER.filter(p=>p in f.parts).map(p=>({p,b:f.parts[p],a:f.after[p]}));
+  const before=Object.fromEntries(f.ex.map(id=>[id,{...planOf(id)}]));
+  S.busy=true;render();
+  try{
+    const res=await q(sb.rpc('record_workout',{p_category:f.cat,p_exercise_ids:f.ex,p_pains:pains.map(x=>({body_part:x.p,pain_before:x.b,pain_after:x.a})),p_stopped:f.stop,p_memo:f.memo||null,p_rest:f.rest}));
+    const key={duration_min:'dur',hold_sec:'hold',reps:'reps'};
+    f.result={light:res.light,pains,chg:(res.changes||[]).map(c=>{const e=EX[c.exercise_id];const a=before[c.exercise_id]||basePlan(e);const b={...a,[key[c.field]]:c.new};return {n:e.name,a:amt(e,a),b:amt(e,b),d:c.new-c.old}})};
+    f.step='result';S.busy=false;await refresh();window.scrollTo(0,0);
+    const aw=(res.awards||[]).slice(-1)[0];
+    if(aw){const m=MIL.find(x=>x.type===aw.reward_type);const l=document.getElementById('layer');
+      l.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card">${badge(m)}<h2 id="mt">${m.n}일 달성!</h2><p>${m.n}일 연속으로 운동했어요. <b>${aw.points}포인트</b>${m.n>7?'와 <b>'+esc(m.badge)+'</b> 배지':''}를 받았어요.</p><button class="cta" data-act="close">고마워요</button></div></div>`;
+      l.querySelector('button').focus()}
+  }catch(e){S.busy=false;render();fail(e)}
+}
+async function act(fn,msg){try{await fn();if(msg)toast(msg)}catch(e){fail(e)}await refresh()}
+
+document.addEventListener('click',ev=>{
+  const el=ev.target.closest('[data-act]');if(!el||el.disabled)return;const [a,b,c]=el.dataset.act.split(':');const f=S.flow;
+  if(a==='tab'){clearInterval(tick);S.flow=null;S.tab=b;document.getElementById('layer').innerHTML='';window.scrollTo(0,0);render()}
+  else if(a==='retry'){S.err=null;boot()}
+  else if(a==='mine'){S.pid=me.id;S.more=false;S.chartPart='all';refresh()}
+  else if(a==='start')startFlow();
+  else if(a==='cancel'){S.flow=null;render()}
+  else if(a==='view'){f.view=b;render()}
+  else if(a==='part'){if(b in f.parts)delete f.parts[b];else f.parts[b]=3;render()}
+  else if(a==='go')go(b);
+  else if(a==='cat'){f.cat=b;if(b!=='pilates')f.pt='';render()}
+  else if(a==='pt'){f.pt=b||'';render()}
+  else if(a==='exgo'){clearInterval(tick);f.i=+b;f.t=null;window.scrollTo(0,0);render()}
+  else if(a==='t-toggle'){audio();runTimer(!f.t.run)}
+  else if(a==='t-reset'){runTimer(false);f.t.left=f.t.total;paintTimer()}
+  else if(a==='t-plus'||a==='t-minus'){const e=EX[f.ex[f.i]];const d=(e.category==='cardio'?60:e.category==='strength'?10:5)*(a==='t-plus'?1:-1);const t=f.t;
+    t.total=Math.max(5,t.total+d);t.left=Math.max(0,Math.min(t.total,t.left+d));if(t.run)t.end=Date.now()+t.left*1000;if(e.category==='strength')f.rest[e.id]=t.total;paintTimer()}
+  else if(a==='setdone'){const t=f.t;t.set=Math.min(t.sets,t.set+1);t.left=t.total;const done=t.set>=t.sets;render();if(!done){audio();runTimer(true)}else toast('모든 세트를 마쳤어요!')}
+  else if(a==='stop'){clearInterval(tick);f.stop=true;go('after')}
+  else if(a==='finish')finish();
+  else if(a==='close')document.getElementById('layer').innerHTML='';
+  else if(a==='cp'){S.chartPart=b;render()}
+  else if(a==='more'){S.more=!S.more;render()}
+  else if(a==='del'){act(()=>q(sb.from('workout_sessions').delete().eq('id',+b)),'기록을 지웠어요')}
+  else if(a==='lv'){if(!isMine())return;const v=Math.max(1,Math.min(5,level()+(+b)));act(()=>q(sb.from('profiles').update({start_level:v}).eq('id',me.id)))}
+  else if(a==='rem-add'){act(()=>q(sb.from('reminders').insert({user_id:me.id,remind_time:'19:00',days:['mon','wed','fri'],enabled:true})),'알림을 추가했어요')}
+  else if(a==='rem-on'){const r=P.reminders[+b];act(()=>q(sb.from('reminders').update({enabled:!r.on}).eq('id',r.id)))}
+  else if(a==='rem-del'){const r=P.reminders[+b];act(()=>q(sb.from('reminders').delete().eq('id',r.id)),'알림을 지웠어요')}
+  else if(a==='rem-day'){const r=P.reminders[+b];const d=r.days.includes(c)?r.days.filter(x=>x!==c):[...r.days,c];act(()=>q(sb.from('reminders').update({days:d}).eq('id',r.id)))}
+  else if(a==='auth-mode'){S.auth=S.auth==='login'?'signup':'login';render()}
+  else if(a==='logout'){sb.auth.signOut().then(()=>toast('로그아웃했어요'))}
+  else if(a==='save-nick'){const v=document.getElementById('nick').value.trim();if(!v)return toast('닉네임을 입력해 주세요');act(()=>q(sb.from('profiles').update({nickname:v.slice(0,20)}).eq('id',me.id)),'닉네임을 저장했어요')}
+});
+document.addEventListener('submit',async ev=>{
+  if(ev.target.id!=='authForm')return;ev.preventDefault();
+  const msg=document.getElementById('authMsg');const email=document.getElementById('a-email').value.trim();const pw=document.getElementById('a-pw').value;
+  const say=(t,bad)=>{msg.textContent=t;msg.style.color=bad?'var(--r)':'var(--g)'};
+  if(!/^\S+@\S+\.\S+$/.test(email))return say('이메일 주소를 확인해 주세요',1);
+  if(pw.length<6)return say('비밀번호는 6자 이상이어야 해요',1);
+  S.busy=true;say('잠시만요…');
+  try{
+    if(S.auth==='signup'){
+      const nick=document.getElementById('a-nick').value.trim();if(!nick){S.busy=false;return say('닉네임을 입력해 주세요',1)}
+      const redirect=/^https?:/.test(location.protocol)?location.origin+location.pathname:undefined;
+      const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{nickname:nick.slice(0,20)},emailRedirectTo:redirect}});
+      if(error)throw error;
+      if(!data.session){S.auth='login';S.busy=false;render();const m=document.getElementById('authMsg');m.textContent='가입 완료! 메일함의 인증 링크를 누른 뒤 여기서 로그인해 주세요.';m.style.color='var(--g)';return}
+    }else{const {error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error}
+    S.busy=false;
+  }catch(e){S.busy=false;const m=String(e.message||e);
+    say(/Invalid login/i.test(m)?'이메일 또는 비밀번호가 맞지 않아요':/Email not confirmed/i.test(m)?'메일 인증을 아직 하지 않았어요. 메일함을 확인해 주세요':/already registered/i.test(m)?'이미 가입된 이메일이에요. 로그인해 주세요':/rate limit/i.test(m)?'요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요':'오류: '+m,1)}
+});
+document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('g.hs')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('input',ev=>{
+  const k=ev.target.dataset.pain;if(!k)return;const [w,p]=k.split(':');const v=+ev.target.value;
+  if(w==='b')S.flow.parts[p]=v;else S.flow.after[p]=v;
+  const o=document.getElementById('pv-'+w+'-'+p);o.textContent=v;o.style.color=pcv(v);ev.target.setAttribute('aria-valuetext',v+'점');
+  if(w==='b'){document.querySelectorAll(`#app svg.fig g[data-act="part:${p}"] circle`).forEach(c=>c.style.fill=pcv(v));
+    const sel=PORDER.filter(z=>z in S.flow.parts);const mx=Math.max(0,...sel.map(z=>S.flow.parts[z]));document.getElementById('preAlert').innerHTML=preAlert(mx,sel);
+    const nb=document.querySelector('[data-act="go:type"]');if(nb)nb.disabled=!sel.length||mx>=8}
+});
+document.addEventListener('change',ev=>{
+  if(ev.target.id==='who'){clearInterval(tick);S.pid=ev.target.value;S.flow=null;S.chartPart='all';S.more=false;if(S.tab==='auth')S.tab='home';refresh()}
+  else if(ev.target.dataset.rt){const r=P.reminders[+ev.target.dataset.rt];const v=ev.target.value;if(v)act(()=>q(sb.from('reminders').update({remind_time:v}).eq('id',r.id)))}
+});
+
+async function boot(){
+  if(!sb){S.err='Supabase 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.';render();return}
+  try{
+    const {data}=await sb.auth.getSession();me=data.session?.user||null;
+    await loadBase();await loadP();S.err=null;
+  }catch(e){console.error(e);S.err='데이터를 불러오지 못했어요: '+(e.message||e)}
+  render();
+}
+let booted=false;
+sb&&sb.auth.onAuthStateChange((evt,session)=>{
+  const nu=session?.user||null;const changed=(nu?.id||null)!==(me?.id||null);me=nu;
+  if(!booted||!changed)return;
+  setTimeout(async()=>{S.flow=null;if(me){S.pid=me.id;if(S.tab==='auth')S.tab='home';toast('반가워요! 로그인했어요')}else{S.pid=null}await refresh()},0);
+});
+boot().then(()=>{booted=true});
+}
+</script>
+</body>
+</html>
